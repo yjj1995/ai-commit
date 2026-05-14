@@ -1,0 +1,82 @@
+{
+  "name": "ai-commit-vscode",
+  "displayName": "AI Commit",
+  "description": "Generate git commit messages using OpenAI-compatible APIs",
+  "version": "0.1.0",
+  "publisher": "ai-commit",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM"
+  ],
+  "activationEvents": [
+    "onCommand:aiCommit.generate"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aiCommit.generate",
+        "title": "AI Commit: Generate Message",
+        "icon": "$(sparkle)"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "aiCommit.generate",
+          "group": "navigation",
+          "when": "scmProvider == git"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "aiCommit.generate",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a",
+        "when": "editorTextFocus || scmIsActive"
+      }
+    ],
+    "configuration": {
+      "title": "AI Commit",
+      "properties": {
+        "aiCommit.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API Key for the OpenAI-compatible service"
+        },
+        "aiCommit.apiEndpoint": {
+          "type": "string",
+          "default": "https://api.openai.com/v1",
+          "description": "API endpoint URL (e.g. https://api.deepseek.com/v1)"
+        },
+        "aiCommit.model": {
+          "type": "string",
+          "default": "gpt-3.5-turbo",
+          "description": "Model name (e.g. gpt-4, deepseek-chat)"
+        },
+        "aiCommit.language": {
+          "type": "string",
+          "default": "en",
+          "enum": ["en", "zh"],
+          "description": "Commit message language"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "openai": "^4.50.0",
+    "simple-git": "^3.24.0"
+  }
+}
